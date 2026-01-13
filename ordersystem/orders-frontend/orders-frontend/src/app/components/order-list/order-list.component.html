@@ -1,0 +1,28 @@
+<h2>Orders</h2>
+
+<table class="orders-table">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Type</th>
+    <th>Total</th>
+    <th>Actions</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <ng-container *ngFor="let order of orders; trackBy: trackById">
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.customerName }}</td>
+      <td>{{ order.customerType }}</td>
+      <td>{{ order.total }}</td>
+      <td>
+        <button (click)="downloadPdf(order.id)">Download PDF</button>
+        <button (click)="generatePdfAsync(order.id)">Generate PDF</button>
+      </td>
+    </tr>
+  </ng-container>
+  </tbody>
+</table>
